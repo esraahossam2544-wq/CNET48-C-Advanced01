@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 #region Q01
+using System.Numerics;
 using System.Runtime.Intrinsics.X86;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -427,6 +428,223 @@ Console.WriteLine(nameList.Get(3)); // null (invalid index, returns default(stri
 
 Why use default(T) here? Because SafeList<T> doesn't know in advance whether T will be int, string, or a custom class, so it needs a type-safe way to return "nothing" for an invalid index regardless of the type.
 #endregion
+#region Q15
+    Q15: What is covariance? Explain the 'out' keyword
+
+Covariance allows you to use a more derived type than originally specified, when working with generic interfaces or delegates. It means a generic type I<Derived> can be treated as I<Base>. This only works with return types (output positions), marked using the out keyword.
+
+csharp
+public interface IProducer<out T>
+{
+    T GetItem();
+}
+
+public class AnimalProducer : IProducer<Animal>
+{
+    public Animal GetItem() { return new Animal(); }
+}
+
+public class DogProducer : IProducer<Dog>
+{
+    public Dog GetItem() { return new Dog(); }
+}
+
+Usage:
+
+csharp
+IProducer<Dog> dogProducer = new DogProducer();
+IProducer<Animal> animalProducer = dogProducer;   // ✅ Valid because of 'out' (covariance)
+
+Animal a = animalProducer.GetItem();   // returns a Dog, treated as Animal
+
+Why out? It tells the compiler that T is only used in output positions (return values), never as input, so it's safe to treat IProducer<Dog> as IProducer<Animal> (since a Dog "is-an" Animal).
+
+Q16: What is contravariance? Explain the 'in' keyword
+
+Contravariance is the opposite of covariance: it allows you to use a less derived (more general) type than originally specified. It only works with parameter types (input positions), marked using the in keyword.
+
+csharp
+public interface IConsumer<in T>
+{
+    void Process(T item);
+}
+
+public class AnimalConsumer : IConsumer<Animal>
+{
+    public void Process(Animal item)
+    {
+        Console.WriteLine("Processing animal: " + item);
+    }
+}
+
+Usage:
+
+csharp
+IConsumer<Animal> animalConsumer = new AnimalConsumer();
+IConsumer<Dog> dogConsumer = animalConsumer;   // ✅ Valid because of 'in' (contravariance)
+
+dogConsumer.Process(new Dog());   // works because AnimalConsumer can handle any Animal, including Dog
+
+Why in? It tells the compiler that T is only used in input positions (method parameters), never returned, so it's safe to treat IConsumer<Animal> as IConsumer<Dog> (since anything that can process any Animal can definitely process a Dog).
+
+Q17: What is the difference between covariance and contravariance?
+	Covariance (out)	Contravariance (in)
+Direction	More derived → less derived (Base)	Less derived (Base) → more derived
+Used for	Return types (output)	Parameter types (input)
+Keyword	out	in
+Example	IProducer<Dog> can be used as IProducer<Animal>	IConsumer<Animal> can be used as IConsumer<Dog>
+Real example in .NET	IEnumerable<out T>	IComparer<in T>, Action<in T>
+
+Simple way to remember it: Covariance flows "up" the inheritance chain when producing/returning data. Contravariance flows "down" the inheritance chain when consuming/accepting data.
+
+Q18: How do static members work in generic types?
+
+Each closed generic type (a generic type with a specific type argument, like Container<int> or Container<string>) has its own separate copy of static members.Static fields are not shared across different type parameters.
+
+csharp
+public class Counter<T>
+{
+    public static int Count = 0;
+
+    public Counter()
+    {
+        Count++;
+    }
+}
+
+Usage:
+
+csharp
+new Counter<int>();
+new Counter<int>();
+new Counter<string>();
+
+Console.WriteLine(Counter<int>.Count);      // 2
+Console.WriteLine(Counter<string>.Count);   // 1
+
+Why? Because Counter<int> and Counter<string> are treated as completely different types at runtime (this is called "closed generic types"), each with its own static state, even though they come from the same generic class definition.
+
+Q19: How can you inherit from a generic class?
+
+You can inherit from a generic class in two main ways:
+
+1.Specify a concrete type (close the generic type):
+
+csharp
+public class Container<T>
+{
+    public T Value { get; set; }
+}
+
+public class IntContainer : Container<int>   // T is fixed to int
+{
+    public void PrintValue()
+    {
+        Console.WriteLine(Value);
+    }
+}
+
+2.Keep it generic(pass the type parameter forward):
+
+csharp
+public class SpecialContainer<T> : Container<T>   // T stays generic
+{
+    public void Show()
+    {
+        Console.WriteLine("Value: " + Value);
+    }
+}
+
+Usage:
+
+csharp
+IntContainer c1 = new IntContainer();
+c1.Value = 10;
+
+SpecialContainer<string> c2 = new SpecialContainer<string>();
+c2.Value = "Hello";
+
+Why two ways? Sometimes you want to lock the type to something specific (IntContainer), and sometimes you want to keep the flexibility and let the child class stay generic too(SpecialContainer<T>).
+
+Q20: Complete Exercise -Create a generic Cache < TKey, TValue> with Add, Get, Remove, Contains, and expiration support
+csharp
+public class Cache<TKey, TValue>
+{
+    private class CacheItem
+    {
+        public TValue Value { get; set; }
+        public DateTime ExpiryTime { get; set; }
+    }
+
+    private Dictionary<TKey, CacheItem> items = new Dictionary<TKey, CacheItem>();
+
+    // Add: stores a value with an expiration duration
+    public void Add(TKey key, TValue value, TimeSpan expiration)
+    {
+        CacheItem item = new CacheItem
+        {
+            Value = value,
+            ExpiryTime = DateTime.Now.Add(expiration)
+        };
+
+        items[key] = item;
+    }
+
+    // Get: returns the value if it exists and hasn't expired, otherwise default
+    public TValue Get(TKey key)
+    {
+        if (Contains(key))
+            return items[key].Value;
+
+        return default(TValue);
+    }
+
+    // Contains: checks if the key exists AND hasn't expired
+    public bool Contains(TKey key)
+    {
+        if (!items.ContainsKey(key))
+            return false;
+
+        if (DateTime.Now > items[key].ExpiryTime)
+        {
+            items.Remove(key);   // auto-remove expired item
+            return false;
+        }
+
+        return true;
+    }
+
+    // Remove: manually removes an item
+    public void Remove(TKey key)
+    {
+        if (items.ContainsKey(key))
+            items.Remove(key);
+    }
+}
+
+Usage:
+
+csharp
+Cache<string, string> cache = new Cache<string, string>();
+
+cache.Add("user1", "Ahmed", TimeSpan.FromSeconds(5));
+
+Console.WriteLine(cache.Contains("user1"));   // True
+Console.WriteLine(cache.Get("user1"));         // Ahmed
+
+Thread.Sleep(6000);   // wait 6 seconds
+
+Console.WriteLine(cache.Contains("user1"));   // False (expired)
+Console.WriteLine(cache.Get("user1"));         // null (default(string))
+
+Key design points:
+
+Dictionary<TKey, CacheItem> is used internally to store both the value and its expiration time together.
+Contains() automatically removes expired items when checked (a common caching technique called "lazy expiration").
+Get() relies on Contains() to avoid duplicating the expiration-check logic.
+default(TValue) (from Q13) is used to safely return "nothing" when the value doesn't exist or has expired.
+    #endregion
+
 
 
 
