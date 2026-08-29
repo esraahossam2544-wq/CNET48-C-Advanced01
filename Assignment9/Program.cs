@@ -183,5 +183,29 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Why use it? Useful when you specifically need value-type behavior (e.g., no null values, 
 //    copy-by - value semantics), such as with numeric calculations or structs.
 #endregion
+#region Q08
+//The class constraint restricts T to be a reference type only 
+//    (like string, arrays, or any custom class). It cannot be used with value types like int or struct.
 
+//csharp
+//public class Repository<T> where T : class
+//{
+//    public T Item { get; set; }
+
+//    public bool IsNull()
+//    {
+//        return Item == null;
+//    }
+//}
+
+//Usage:
+
+//Repository<Customer> r1 = new Repository<Customer>();
+//r1.Item = null;              // ✅ Valid - reference types can be null
+
+//Repository<int> r2 = new Repository<int>();  // ❌ Error! int is a value type, not a class
+
+//Why use it? Useful when your logic depends on reference-type behavior,
+//    such as checking for null or working with objects that live on the heap.
+#endregion
 
