@@ -157,5 +157,31 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Why use it? So you can build a repository pattern that works generically with any entity 
 //    (Student, Shipment, Customer...) without rewriting the same CRUD logic for each one.
 #endregion
+#region Q07
+//The struct constraint restricts the generic type parameter T to be a value type only (like int, double, bool, or any custom struct).
+//    It cannot be used with reference types like string or classes.
+
+//csharp
+//public class Container<T> where T : struct
+//{
+//    public T Value { get; set; }
+
+//    public void Show()
+//    {
+//        Console.WriteLine("Value: " + Value);
+//    }
+//}
+
+
+//Container<int> c1 = new Container<int>();
+//c1.Value = 10;      
+
+//Container<DeliveryAddress> c2 = new Container<DeliveryAddress>();  
+
+//Container<string> c3 = new Container<string>();  
+
+//Why use it? Useful when you specifically need value-type behavior (e.g., no null values, 
+//    copy-by - value semantics), such as with numeric calculations or structs.
+#endregion
 
 
