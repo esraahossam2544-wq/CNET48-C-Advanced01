@@ -82,3 +82,31 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //u.Swap<string>(ref s1, ref s2);
 //Console.WriteLine(s1 + " " + s2); // World HellO
 #endregion
+#region Q05
+//Since we're comparing values,
+//    T must implement IComparable<T> (a constraint, which will be covered more in later questions).
+//public class Utility
+//{
+//    public T FindMax<T>(T[] items) where T : IComparable<T>
+//    {
+//        T max = items[0];
+
+//        for (int i = 1; i < items.Length; i++)
+//        {
+//            if (items[i].CompareTo(max) > 0)
+//                max = items[i];
+//        }
+
+//        return max;
+//    }
+//}
+//Utility u = new Utility();
+
+//int[] numbers = { 3, 7, 2, 9, 4 };
+//Console.WriteLine(u.FindMax(numbers));   // 9
+//string[] names = { "Ahmed", "Zeinab", "Mona" };
+//Console.WriteLine(u.FindMax(names));     // Zeinab
+
+//Why where T : IComparable<T>? Because inside the method we call CompareTo(), which only exists on types that implement IComparable<T>.
+//    Without this constraint, the compiler wouldn't know that T has a CompareTo method.
+#endregion
