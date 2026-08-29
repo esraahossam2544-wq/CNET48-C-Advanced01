@@ -58,3 +58,27 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Pair<string, int> pair = new Pair<string, int>("Age", 25);
 //Console.WriteLine(pair);   // Key: Age, Value: 25
 #endregion
+#region Q04
+//A generic method is a method that has its own type parameter, 
+//    independent of whether the class it belongs to is generic or not. This lets a single method work with any data type.
+
+//public class Utility
+//{
+//    public void Swap<T>(ref T a, ref T b)
+//    {
+//        T temp = a;
+//        a = b;
+//        b = temp;
+//    }
+//}
+
+//Utility u = new Utility();
+
+//int x = 5, y = 10;
+//u.Swap<int>(ref x, ref y);
+//Console.WriteLine(x + " " + y);   // 10 5
+
+//string s1 = "Hello", s2 = "World";
+//u.Swap<string>(ref s1, ref s2);
+//Console.WriteLine(s1 + " " + s2); // World HellO
+#endregion
