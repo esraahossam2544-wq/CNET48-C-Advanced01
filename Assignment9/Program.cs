@@ -242,6 +242,45 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Why use it? 
 //    Useful in factory patterns, or anywhere the generic class needs to create default instances of T internally.
 #endregion
+#region Q10
+// What is the interface constraint? Write an example
+
+//The interface constraint requires T to implement a specific interface. This guarantees that T has all the methods/properties defined in that interface, so you can safely call them inside the generic class or method.
+
+//csharp
+//public interface IPrintable
+//{
+//    void Print();
+//}
+
+//public class Printer<T> where T : IPrintable
+//{
+//    public void PrintItem(T item)
+//    {
+//        item.Print();   // safe to call because T is guaranteed to implement IPrintable
+//    }
+//}
+
+//Usage:
+
+//csharp
+//public class Invoice : IPrintable
+//{
+//    public void Print()
+//    {
+//        Console.WriteLine("Printing Invoice...");
+//    }
+//Console.WriteLine("Printing Invoice...");
+//    }
+//}
+
+//Printer<Invoice> printer = new Printer<Invoice>();
+//printer.PrintItem(new Invoice());   // Printing Invoice...
+//csharp
+//Printer<int> p2 = new Printer<int>();  // ❌ Error! int does not implement IPrintable
+
+//Why use it? So the generic class can call specific methods on T with confidence, without needing to know the concrete type.
+#endregion
 
 
 
