@@ -320,7 +320,48 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 //Why use it? Useful when you want the generic type to guarantee access to shared members from a specific base class hierarchy.
 #endregion
+#region Q12
+// How do you apply multiple constraints? Write an example
 
+//You apply multiple constraints on the same type parameter by separating them with commas after where T :. The order has rules: class/struct (if present) comes first, then base class, then interfaces, and new() must always come last.
+
+//csharp
+//public class Person
+//{
+//    public string Name { get; set; }
+//}
+
+//public interface IPrintable
+//{
+//    void Print();
+//}
+
+//public class Processor<T> where T : Person, IPrintable, new()
+//{
+//    public T CreateAndProcess()
+//    {
+//        T obj = new T();          // allowed because of new()
+//        obj.Print();               // allowed because of IPrintable
+//        return obj;
+//    }
+//}
+
+//Usage:
+
+//csharp
+//public class Student : Person, IPrintable
+//{
+//    public void Print()
+//    {
+//        Console.WriteLine("Student: " + Name);
+//    }
+//}
+
+//Processor<Student> proc = new Processor<Student>();
+//proc.CreateAndProcess();   // Student:
+
+//Why use it? Combining constraints lets you guarantee multiple capabilities on T at once (e.g., must inherit from a class, implement an interface, AND have a parameterless constructor).
+#endregion
 
 
 
