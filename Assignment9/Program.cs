@@ -208,4 +208,42 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Why use it? Useful when your logic depends on reference-type behavior,
 //    such as checking for null or working with objects that live on the heap.
 #endregion
+#region Q09
+//The new() constraint requires T to have a public parameterless constructor,
+//    so you can safely create new instances of it inside the generic class/ method using new T().
+
+//public class Factory<T> where T : new()
+//{
+//    public T CreateInstance()
+//    {
+//        return new T();
+//    }
+//}
+
+//public class Student
+//{
+//    public string Name { get; set; } = "Unknown";
+//}
+
+//Factory<Student> factory = new Factory<Student>();
+//Student s = factory.CreateInstance();
+//Console.WriteLine(s.Name);   // Unknown
+
+//If Student only has a constructor with parameters and no parameterless one, this would give a compile-time error:
+
+
+//public class Student
+//{
+//    public Student(string name) { }   // no parameterless constructor
+//}
+
+//Factory<Student> factory = new Factory<Student>();  // ❌ Error! Student has no new()
+
+//Why use it? 
+//    Useful in factory patterns, or anywhere the generic class needs to create default instances of T internally.
+#endregion
+
+
+
+
 
