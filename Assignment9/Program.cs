@@ -362,6 +362,71 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 //Why use it? Combining constraints lets you guarantee multiple capabilities on T at once (e.g., must inherit from a class, implement an interface, AND have a parameterless constructor).
 #endregion
+#region Q13
+Q13: What does the 'default' keyword do in generics?
+
+The default keyword returns the default value of a generic type T, since you cannot use a literal like 0 or null directly in generic code (because T could be a value type or a reference type).
+
+csharp
+public class Container<T>
+{
+    public T GetDefault()
+    {
+        return default(T);   // or simply: return default;
+    }
+}
+
+Usage:
+
+csharp
+Container<int> c1 = new Container<int>();
+Console.WriteLine(c1.GetDefault());     // 0
+
+Container<string> c2 = new Container<string>();
+Console.WriteLine(c2.GetDefault());     // null (prints empty line)
+
+Container<bool> c3 = new Container<bool>();
+Console.WriteLine(c3.GetDefault());     // False
+
+Why use it? Because T could be int (default 0), bool (default false), a struct (default with all fields zeroed), or a reference type (default null) — default(T) works correctly for all of them without knowing the type in advance.
+
+Q14: Write a SafeList < T > that returns default when the index is invalid
+csharp
+public class SafeList<T>
+{
+    private List<T> items = new List<T>();
+
+    public void Add(T item)
+    {
+        items.Add(item);
+    }
+
+    public T Get(int index)
+    {
+        if (index < 0 || index >= items.Count)
+            return default(T);
+
+        return items[index];
+    }
+}
+
+Usage:
+
+csharp
+SafeList<int> list = new SafeList<int>();
+list.Add(10);
+list.Add(20);
+
+Console.WriteLine(list.Get(0));   // 10
+Console.WriteLine(list.Get(5));   // 0 (invalid index, returns default(int))
+
+SafeList<string> nameList = new SafeList<string>();
+nameList.Add("Ahmed");
+
+Console.WriteLine(nameList.Get(3)); // null (invalid index, returns default(string))
+
+Why use default(T) here? Because SafeList<T> doesn't know in advance whether T will be int, string, or a custom class, so it needs a type-safe way to return "nothing" for an invalid index regardless of the type.
+#endregion
 
 
 
