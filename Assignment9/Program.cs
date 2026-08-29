@@ -281,7 +281,45 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 //Why use it? So the generic class can call specific methods on T with confidence, without needing to know the concrete type.
 #endregion
+#region Q11
+//What is the base class constraint? Write an example
 
+//The base class constraint requires T to be the specified class or a class derived from it.
+//                                                                                  This lets the generic class/ method use members defined in that base class.
+
+//csharp
+//public class Person
+//{
+//    public string Name { get; set; }
+
+//    public void ShowName()
+//    {
+//        Console.WriteLine("Name: " + Name);
+//    }
+//}
+
+//public class PersonProcessor<T> where T : Person
+//{
+//    public void Process(T person)
+//    {
+//        person.ShowName();   // safe because T is guaranteed to be Person or derived from it
+//    }
+//}
+
+//Usage:
+
+//csharp
+//public class Student : Person
+//{
+//}
+
+//PersonProcessor<Student> processor = new PersonProcessor<Student>();
+//processor.Process(new Student { Name = "Ahmed" });   // Name: Ahmed
+//csharp
+//PersonProcessor<string> p2 = new PersonProcessor<string>(); // ❌ Error! string is not Person
+
+//Why use it? Useful when you want the generic type to guarantee access to shared members from a specific base class hierarchy.
+#endregion
 
 
 
