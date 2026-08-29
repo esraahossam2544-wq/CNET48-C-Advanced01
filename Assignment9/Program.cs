@@ -110,3 +110,52 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 //Why where T : IComparable<T>? Because inside the method we call CompareTo(), which only exists on types that implement IComparable<T>.
 //    Without this constraint, the compiler wouldn't know that T has a CompareTo method.
 #endregion
+#region Q06
+//A generic interface is an interface that has a type parameter,
+//    allowing it to define a contract (a set of methods) that works with any data type, 
+//    while each implementing class specifies the concrete type it uses.
+
+//csharp
+//public interface IRepository<T>
+//{
+//    void Add(T item);
+//    T GetById(int id);
+//    List<T> GetAll();
+//    void Delete(int id);
+//}
+
+//Example implementation:
+
+//csharp
+//public class StudentRepository : IRepository<Student>
+//{
+//    private List<Student> students = new List<Student>();
+
+//    public void Add(Student item)
+//    {
+//        students.Add(item);
+//    }
+
+//    public Student GetById(int id)
+//    {
+//        return students.FirstOrDefault(s => s.Id == id);
+//    }
+
+//    public List<Student> GetAll()
+//    {
+//        return students;
+//    }
+
+//    public void Delete(int id)
+//    {
+//        Student s = GetById(id);
+//        if (s != null)
+//            students.Remove(s);
+//    }
+//}
+
+//Why use it? So you can build a repository pattern that works generically with any entity 
+//    (Student, Shipment, Customer...) without rewriting the same CRUD logic for each one.
+#endregion
+
+
