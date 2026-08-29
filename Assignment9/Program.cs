@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 #region Q01
+using System.Runtime.Intrinsics.X86;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 //A generic class is a class that can work with any data type,
@@ -33,4 +34,27 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 //Console.WriteLine(container.Get(0)); // Book
 //Console.WriteLine(container.Get(1));
+#endregion
+#region Q03
+//Multiple type parameters mean a generic class or method can accept more than one type placeholder at the same time,
+// separated by commas (e.g., <TKey, TValue>),
+// allowing different parts of the class to use different types.
+//public class Pair<TKey, TValue>
+//{
+//    public TKey Key { get; set; }
+//    public TValue Value { get; set; }
+
+//    public Pair(TKey key, TValue value)
+//    {
+//        Key = key;
+//        Value = value;
+//    }
+
+//    public override string ToString()
+//    {
+//        return "Key: " + Key + ", Value: " + Value;
+//    }
+//}
+//Pair<string, int> pair = new Pair<string, int>("Age", 25);
+//Console.WriteLine(pair);   // Key: Age, Value: 25
 #endregion
